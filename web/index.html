@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Binance Futures Testnet Bot</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <h1>Binance Futures Testnet Trading Bot</h1>
+        <p class="hero-copy">
+          Place market or limit orders from a lightweight interface that reuses the same
+          Python validation, logging, and Binance client as the CLI.
+        </p>
+        <div class="hero-grid">
+          <div class="stat-card">
+            <span class="stat-label">Modes</span>
+            <strong>CLI + Web</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Exchange</span>
+            <strong>USDT-M Futures Testnet</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Logging</span>
+            <strong>JSON Line File Logs</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="order-form" class="panel form-panel">
+          <div class="panel-heading">
+            <h2>Place Order</h2>
+            <p>Use the same required inputs from the assignment CLI.</p>
+          </div>
+
+          <label>
+            Symbol
+            <input name="symbol" type="text" value="BTCUSDT" required />
+          </label>
+
+          <div class="two-col">
+            <label>
+              Side
+              <select name="side">
+                <option value="BUY">BUY</option>
+                <option value="SELL">SELL</option>
+              </select>
+            </label>
+
+            <label>
+              Order Type
+              <select name="order_type" id="order-type">
+                <option value="MARKET">MARKET</option>
+                <option value="LIMIT">LIMIT</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label>
+              Quantity
+              <input name="quantity" type="number" step="0.0001" min="0" value="0.001" required />
+            </label>
+
+            <label id="price-field" class="price-field hidden">
+              Price
+              <input name="price" type="number" step="0.01" min="0" placeholder="70000" />
+            </label>
+          </div>
+
+          <label>
+            Base URL
+            <input
+              name="base_url"
+              type="text"
+              value="https://testnet.binancefuture.com"
+              required
+            />
+          </label>
+
+          <button id="submit-button" type="submit">Submit Order</button>
+        </form>
+
+        <section class="panel result-panel">
+          <div class="panel-heading">
+            <h2>Execution Result</h2>
+            <p>Success and failure details mirror the CLI output.</p>
+          </div>
+
+          <div id="status-banner" class="status-banner neutral">
+            Waiting for order submission.
+          </div>
+
+          <div class="result-block">
+            <h3>Order Request Summary</h3>
+            <pre id="request-output">No request submitted yet.</pre>
+          </div>
+
+          <div class="result-block">
+            <h3>Order Response Details</h3>
+            <pre id="response-output">No response yet.</pre>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/assets/app.js"></script>
+  </body>
+  </html>

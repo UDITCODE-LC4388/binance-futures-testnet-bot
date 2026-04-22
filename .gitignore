@@ -1,0 +1,5 @@
+__pycache__/
+bot/__pycache__/
+web/__pycache__/
+.env
+logs/trading_bot.log
